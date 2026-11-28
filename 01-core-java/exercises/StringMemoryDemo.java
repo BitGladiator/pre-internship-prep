@@ -1,30 +1,95 @@
-public class StringMemoryDemo {
+import java.util.HashSet;
+import java.util.Objects;
+import java.util.Set;
+
+public class StringAndEqualityDemo {
+
+    static class BadEmployee {
+        private final int id;
+
+        BadEmployee(int id) {
+            this.id = id;
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (this == obj) return true;
+
+            if (!(obj instanceof BadEmployee)) {
+                return false;
+            }
+
+            BadEmployee other = (BadEmployee) obj;
+            return this.id == other.id;
+        }
+
+        // Intentionally missing hashCode()
+    }
+
+    static class GoodEmployee {
+        private final int id;
+
+        GoodEmployee(int id) {
+            this.id = id;
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (this == obj) return true;
+
+            if (!(obj instanceof GoodEmployee)) {
+                return false;
+            }
+
+            GoodEmployee other = (GoodEmployee) obj;
+            return this.id == other.id;
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(id);
+        }
+    }
+
     public static void main(String[] args) {
-        String s1 = "hello";
-        String s2 = "hello";
-        String s3 = new String("hello");
 
-        System.out.println("s1 == s2 (literals): " + (s1 == s2)); 
-        System.out.println("s1 == s3 (new String): " + (s1 == s3));
-        System.out.println("s1 == s3.intern(): " + (s1 == s3.intern())); 
-        int iterations = 50000;
+        System.out.println("STRING COMPARISON");
 
-        long startPlus = System.nanoTime();
-        String plusResult = "";
-        for (int i = 0; i < iterations; i++) {
-            plusResult += "a";
-        }
-        long plusTimeMs = (System.nanoTime() - startPlus) / 1000000;
+        String s1 = "Java";
+        String s2 = "Java";
+        String s3 = new String("Java");
 
-        long startSb = System.nanoTime();
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < iterations; i++) {
-            sb.append("a");
-        }
-        String sbResult = sb.toString();
-        long sbTimeMs = (System.nanoTime() - startSb) / 1_000_000;
+        System.out.println(s1 == s2);
+        System.out.println(s1 == s3);
+        System.out.println(s1.equals(s3));
 
-        System.out.println("String (+) loop (50k): " + plusTimeMs + " ms");
-        System.out.println("StringBuilder loop (50k): " + sbTimeMs + " ms");
+        System.out.println("\nSTRING BUILDER");
+
+        StringBuilder sb = new StringBuilder("Hello");
+        sb.append(" Java");
+
+        System.out.println(sb);
+
+        System.out.println("\nHASHSET WITHOUT HASHCODE");
+
+        Set<BadEmployee> badSet = new HashSet<>();
+
+        badSet.add(new BadEmployee(101));
+
+        System.out.println(
+            "Contains equal object: " +
+            badSet.contains(new BadEmployee(101))
+        );
+
+        System.out.println("\nHASHSET WITH HASHCODE");
+
+        Set<GoodEmployee> goodSet = new HashSet<>();
+
+        goodSet.add(new GoodEmployee(101));
+
+        System.out.println(
+            "Contains equal object: " +
+            goodSet.contains(new GoodEmployee(101))
+        );
     }
 }
