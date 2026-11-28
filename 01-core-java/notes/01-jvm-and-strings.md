@@ -59,7 +59,7 @@ Implemented:
 
 ## 4. Actual Terminal Output
 
-Paste the output from my program here.
+<img src="images/Code-Output-01.jpg" width=600></img>
 
 ## 5. Bugs Hit & Fixed
 
