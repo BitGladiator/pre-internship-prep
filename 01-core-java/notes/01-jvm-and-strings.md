@@ -1,45 +1,39 @@
-# 01. JVM Architecture, Memory Model & String Internals
+# 01. How Java Runs Code & How Strings Work
 
-## 1. JVM Execution & Memory Mental Model
+## 1. Where Things Live in Memory
+When you run a Java file, it compiles to `.class` bytecode and runs inside the JVM. While it runs, Java splits memory into two main places:
 
-Java source code (`.java`) compiles into platform-independent bytecode (`.class`), which the JVM executes via three main subsystems:
+* **Stack (per thread):** Keeps track of method calls, local primitive variables (`int`, `boolean`), and references (pointers) to objects. Gets cleared as soon as a method finishes.
+* **Heap (shared across the app):** Where all actual objects (`new Object()`, arrays, Strings) live. Java's Garbage Collector cleans up unused objects here automatically.
 
-1. **ClassLoader Subsystem:** Loads, links (verifies bytecode, allocates static variables), and initializes classes dynamically at runtime.
-2. **Runtime Data Areas:**
-   - **Heap (Shared):** Stores all object instances and arrays. Managed by the Garbage Collector (GC).
-   - **JVM Stack (Per-Thread):** Stores stack frames for method calls, local primitive variables, and object *references* (pointers to Heap objects).
-   - **Metaspace (Native Memory):** Stores class metadata, method bytecode, and static variable definitions (replaced PermGen in Java 8).
-3. **Execution Engine:** Combines an interpreter with a **JIT (Just-In-Time) Compiler** that compiles frequently executed "hot" bytecode paths directly into native machine code.
-
-<img src="images/JVM-Memory.jpg" width="800" />
+<img src="images/JVM-Memory.jpg" width="600" />
 
 ---
 
-## 2. String Immutability & The String Constant Pool
+## 2. Why Strings Are Immutable (Can't Be Changed)
 
-`String` in Java is **immutable** (`final class String` backed by a `private final byte[] value` since Java 9's Compact Strings optimization).
+Once you create a `String` in Java, you can't modify it. If you do `s = s + " world"`, Java actually creates a brand-new `String` object and leaves the old one behind.
 
-### Why Strings Are Immutable
+Why Java does this:
 
-* **String Pool Caching:** Multiple references pointing to the same literal (`"hello"`) safely share one Heap object without risking unintended side effects.
-* **Hashcode Caching:** `String` caches its `hashCode()` after the first computation, making it an ideal `HashMap` key ($O(1)$ lookup without recomputing hashes).
-* **Thread Safety & Security:** Immutable objects require no synchronization across threads and cannot be mutated after passing security/file-path checks.
+1. **Saves memory (String Pool):** If two variables hold `"hello"`, Java points both to the exact same object in the String Pool instead of creating duplicates. That only works safely because neither variable can change the string.
+2. **Safe for `HashMap` keys:** Since a String never changes, Java calculates its `hashCode()` once and caches it.
+3. **Thread-safe by default:** Multiple threads can read the same String without locking.
 
-### `String` vs. `StringBuilder` vs. `StringBuffer`
+### When to use which:
 
-| Feature | `String` | `StringBuilder` | `StringBuffer` |
+| Class | Editable | Thread-safe? | When to use |
 | --- | --- | --- | --- |
-| **Mutability** | Immutable | Mutable | Mutable |
-| **Thread Safety** | Yes (via immutability) | No | Yes (`synchronized` methods) |
-| **Performance** | Slow for repeated concatenation ($O(n^2)$ copies) | Fastest for single-threaded manipulation | Slower than `StringBuilder` due to lock overhead |
-| **When to Use** | Constants, map keys, fixed text | Loops, dynamic query/log building | Legacy multi-threaded shared buffers |
+| **`String`** | No | Yes | Normal text, constants, `HashMap` keys |
+| **`StringBuilder`** | Yes | No | Building strings inside loops (way faster) |
+| **`StringBuffer`** | Yes | Yes | Same as `StringBuilder`, only if shared across threads |
 
 ---
 
-## 3. Core Gotchas & Edge Cases
+## 3. Mistakes That Trip People Up
 
-* **`==` vs. `.equals()`:** `==` compares memory references (addresses on the Heap); `.equals()` compares character sequences. Using `==` on strings fails whenever one string is created via `new String(...)` or computed at runtime.
-* **String Concatenation Inside Loops:** Writing `result += item` inside a loop allocates a new `StringBuilder` and `String` object on every iteration. Always instantiate a single `StringBuilder` outside the loop.
-* **Integer Cache Trap (`-128` to `127`):** Wrapper classes like `Integer` cache values from `-128` to `127`. `Integer.valueOf(100) == Integer.valueOf(100)` is `true`, whereas `Integer.valueOf(200) == Integer.valueOf(200)` is `false`. Always use `.equals()` for wrapper comparisons.
-* **`equals()` and `hashCode()` Contract:** If two objects are equal according to `.equals()`, they **must** return the same `hashCode()`. Overriding `equals()` without `hashCode()` breaks `HashMap` and `HashSet` lookups.
+* **Using `==` instead of `.equals()`:** `==` checks if two variables point to the exact same memory address, not if the text matches. Always use `.equals()`.
+* **Concatenating with `+` inside a loop:** Doing `str += x` in a loop creates a new String object every single iteration. Use `StringBuilder` instead.
+* **Integer caching (`-128` to `127`):** Java caches small `Integer` objects, so `Integer.valueOf(100) == Integer.valueOf(100)` returns `true`, while `200 == 200` returns `false`. Always use `.equals()` for `Integer`, `Long`, etc.
+* **Forgetting `hashCode()` when overriding `equals()`:** If two objects are `.equals()`, they must have the same `hashCode()`, otherwise `HashMap` and `HashSet` won't find them.
 
