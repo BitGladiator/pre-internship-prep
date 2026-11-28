@@ -4,18 +4,17 @@ public class StringMemoryDemo {
         String s2 = "hello";
         String s3 = new String("hello");
 
-        System.out.println("s1 == s2 (literals): " + (s1 == s2));
+        System.out.println("s1 == s2 (literals): " + (s1 == s2)); 
         System.out.println("s1 == s3 (new String): " + (s1 == s3));
-        System.out.println("s1 == s3.intern(): " + (s1 == s3.intern()));
-
-        int iterations = 50_000;
+        System.out.println("s1 == s3.intern(): " + (s1 == s3.intern())); 
+        int iterations = 50000;
 
         long startPlus = System.nanoTime();
         String plusResult = "";
         for (int i = 0; i < iterations; i++) {
             plusResult += "a";
         }
-        long plusTimeMs = (System.nanoTime() - startPlus) / 1_000_000;
+        long plusTimeMs = (System.nanoTime() - startPlus) / 1000000;
 
         long startSb = System.nanoTime();
         StringBuilder sb = new StringBuilder();
