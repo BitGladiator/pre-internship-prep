@@ -77,3 +77,7 @@ build clean and maintainable Java applications.
 
 Link to:
 01-core-java/exercises/day-03-strategy-pattern/
+
+## 8. Actual Terminal Output
+
+<img src="images/Code-Output-02.jpg" width=600></img>
