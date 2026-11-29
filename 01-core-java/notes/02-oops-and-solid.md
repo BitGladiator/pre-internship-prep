@@ -1,5 +1,5 @@
 
-# Day 3 - OOPs and SOLID Principles (Part 1)
+# OOPs and SOLID Principles (Part 1)
 
 ## 1. Objective
 
