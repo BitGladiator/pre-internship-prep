@@ -65,5 +65,6 @@ Space Complexity: To be recorded after implementing the chosen approach.
 
 ## 7. Terminal Output
 <img src="images/Code-Output-04.jpg"></img>
+<img src="images/Code-Output-05.jpg"></img>
 
 
