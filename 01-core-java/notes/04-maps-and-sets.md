@@ -58,6 +58,7 @@ TreeMap keeps keys sorted using their natural ordering or a Comparator. It is ba
 
 
 ## Terminal Output
-
+<img src="Code-Output-06.jpg" width="600"></img>
+<img src="Code-Output-07.jpg" width="600"></img>
 
 
