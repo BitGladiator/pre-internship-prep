@@ -1,0 +1,6 @@
+Rahul,IT
+Priya,HR
+Aman,IT
+Neha,HR
+Karan,Finance
+Simran,IT
