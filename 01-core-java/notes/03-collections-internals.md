@@ -1,4 +1,4 @@
-# Java Collections Internals
+# Collections Internals
 
 ## 1. ArrayList vs LinkedList
 

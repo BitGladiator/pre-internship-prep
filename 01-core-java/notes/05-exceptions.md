@@ -1,4 +1,4 @@
-i# Exceptions & Functional Java
+# Exceptions & Functional Java
 
 ## Topics
 - Checked and unchecked exceptions
