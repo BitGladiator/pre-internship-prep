@@ -83,11 +83,6 @@ Created a project containing:
 - Logging helps monitor and debug applications.
 - The Standard Library provides many useful tools without installing external packages.
 
-## Quiz Result
-
-**Score: 5/5**
-
-All five knowledge-check questions answered correctly.
 
 ## Bugs Hit & Fixed
 
