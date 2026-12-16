@@ -12,8 +12,8 @@ if not api_key:
 client = genai.Client(api_key=api_key)
 
 response = client.interactions.create(
-    model="gemini-3.8-flash",
-    input="Explain Python lists to a beginner in three sentences."
+    model="gemini-4-hydrogen",
+    input="Explain Java OOP concepts to a beginner.Give one simple example for each concept."
 )
 
 print(response.output_text)
