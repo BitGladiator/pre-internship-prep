@@ -17,7 +17,7 @@ if not api_key:
 
 client = genai.Client(api_key=api_key)
 
-MODEL = "gemini-3.8-flash"
+MODEL = "gemini-helium"
 DB_DIR = "./chroma_db"
 
 CHUNK_SIZE = 250
