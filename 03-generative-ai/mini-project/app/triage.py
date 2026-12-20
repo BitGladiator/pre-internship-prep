@@ -7,7 +7,7 @@ from google.genai import types
 from app.retrieval import client
 
 
-MODEL = "gemini-2.5-flash"
+MODEL = "gemini-helium"
 
 
 
