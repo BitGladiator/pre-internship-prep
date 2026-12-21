@@ -11,7 +11,13 @@ MODEL = "gemini-helium"
 
 def answer_question(question):
     results = search_documents(question, top_k=3)
-
+    distances = results.get("distances", [[]])[0]
+    if not distances or min(distances) > 0.55:
+      return {
+        "answer": "I could not find sufficiently relevant information in the documents.",
+        "sources": []
+      }
+    
     if not results["documents"] or not results["documents"][0]:
         return {
             "answer": "I could not find relevant information in the documents.",
