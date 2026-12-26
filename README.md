@@ -130,6 +130,4 @@ pre-internship-preparation/
 - Debugging is where much of the learning happens.
 - AI-generated answers need to be checked against reliable sources.
 
-## Status
 
-Work in progress. More notes, experiments and projects will be added.
