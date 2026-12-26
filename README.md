@@ -75,6 +75,7 @@ Rather than stopping at prompt engineering, I wanted to understand the pieces be
 - Function calling and agents
 
 **How I approached the topics:**
+
 <img src="images/approach-to-the-topics.png" width="600"></img>
 
 ### A project from this section
