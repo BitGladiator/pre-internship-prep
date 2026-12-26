@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" width="900" height="220" role="img" aria-label="Pre-Internship Preparation">
+<style>
+text{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+.in{opacity:0;animation:in .9s ease-out forwards}
+.d1{animation-delay:.2s}.d2{animation-delay:.7s}.d3{animation-delay:1.2s}
+.line{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.4s .6s ease-out forwards}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.in,.line{animation:none;opacity:1;stroke-dashoffset:0}}
+</style>
+<rect width="900" height="220" rx="12" fill="#0d1b2a"/>
+<text class="in d1" x="450" y="92" text-anchor="middle" font-size="38" font-weight="600" fill="#f1f5f9">Pre-Internship Preparation</text>
+<path class="line" d="M240 118H660" stroke="#38bdf8" stroke-width="2" fill="none"/>
+<text class="in d2" x="450" y="156" text-anchor="middle" font-size="18" fill="#cbd5e1">Python  /  Software Development  /  Generative AI</text>
+<text class="in d3" x="450" y="188" text-anchor="middle" font-size="14" fill="#94a3b8">Notes, experiments and projects</text>
+<circle r="4" cy="118" fill="#38bdf8"><animate attributeName="cx" values="240;660;240" dur="6s" repeatCount="indefinite"/></circle>
+</svg>

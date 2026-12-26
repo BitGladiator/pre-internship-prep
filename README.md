@@ -1,71 +1,72 @@
-# Pre-Internship Preparation
+<p align="center">
+  <img src="images/header.svg" alt="Pre-Internship Preparation" width="100%">
+</p>
 
-A place where I'm keeping track of what I've been learning and building before starting my internship.
+<p align="center">
+  <a href="#python-fundamentals">Python Fundamentals</a> |
+  <a href="#software-development">Software Development</a> |
+  <a href="#generative-ai">Generative AI</a> |
+  <a href="#project-technical-documentation-qa-and-issue-triage-assistant">Project</a> |
+  <a href="#repository-structure">Repository Structure</a>
+</p>
 
-I started this repository to get more comfortable with programming, understand how software is developed, and explore Generative AI by actually building things instead of just reading about them.
+## Overview
 
-Most of the work here is organised into daily topics, notes, small experiments, and projects. I'll keep updating it as I go.
+This repository tracks what I am learning and building before my internship. The goal is to strengthen my programming, understand how software is developed, and explore Generative AI through hands-on work.
 
----
+The material is organised into daily topics, notes, experiments and projects.
 
-## What I'm learning
+| Area | Focus |
+|---|---|
+| Python Fundamentals | Writing better Python and solving problems |
+| Software Development | Building, testing and maintaining applications |
+| Generative AI | LLMs, embeddings, RAG and AI-powered applications |
 
-I've divided my preparation into three main areas.
+<img src="images/divider.svg" alt="" width="100%">
 
-| Python Fundamentals | Software Development | Generative AI |
-|---|---|---|
-| Learning to write better Python code and solve problems. | Understanding how applications are built, tested, and maintained. | Exploring LLMs, embeddings, RAG, and AI-powered applications. |
+## Python Fundamentals
 
----
+Building a solid base in the language through practice.
 
-## 01 — Python Fundamentals 
-
-I started with Python because I wanted to get comfortable with the language before moving into more advanced topics.
-
-My focus has been on understanding the basics properly and practising them through code.
-
-**What I've been working on:**
-- Variables, data types, and operators
+- Variables, data types and operators
 - Conditions and loops
 - Functions and modules
-- Lists, dictionaries, sets, and tuples
+- Lists, dictionaries, sets and tuples
 - File handling and exception handling
 - Object-oriented programming
-- Small coding exercises
+- Coding exercises
 
-**My learning approach:**
+### Learning approach
 
-<img src="images/learning approach.jpg" width="600"></img>
+<p align="center">
+  <img src="images/learning%20approach.jpg" alt="Python learning approach" width="520">
+</p>
 
----
+<img src="images/divider.svg" alt="" width="100%">
 
-## 02 — Software Development 
+## Software Development
 
-After getting familiar with programming, I moved towards understanding how individual pieces of code fit into a working application.
+How individual pieces of code fit into a working application, and how that application is organised, run, tested and managed.
 
-The idea was to learn not only how to write code, but also how developers organise, run, test, and manage it.
-
-**Topics I'm exploring:**
-- Understanding application structure
-- Working with APIs
+- Application structure
+- APIs
 - Backend development concepts
 - Git and GitHub
 - Debugging and testing
-- Writing reusable and maintainable code
+- Reusable and maintainable code
 
-**How I approach development:**
+### Development approach
 
-<img src="images/approach -development.jpg" width="600"></img>
+<p align="center">
+  <img src="images/approach%20-development.jpg" alt="Software development approach" width="520">
+</p>
 
----
+<img src="images/divider.svg" alt="" width="100%">
 
-## 03 — Generative AI 
+## Generative AI
 
-This is where I started exploring how Large Language Models work and how they can be used in actual applications.
+How Large Language Models work and how they are used in applications.
 
-Rather than stopping at prompt engineering, I wanted to understand the pieces behind an AI application: tokenization, embeddings, retrieval, structured outputs, and tool calling.
-
-**Topics covered:**
 - LLM mechanics and tokenization
 - Decoding parameters and embeddings
 - Prompt engineering
@@ -74,74 +75,61 @@ Rather than stopping at prompt engineering, I wanted to understand the pieces be
 - Grounded generation and evaluation
 - Function calling and agents
 
-**How I approached the topics:**
+### Study approach
 
-<img src="images/approach-to-the-topics.png" width="600"></img>
+<p align="center">
+  <img src="images/approach-to-the-topics.png" alt="Approach to Generative AI topics" width="520">
+</p>
 
-### A project from this section
+<img src="images/divider.svg" alt="" width="100%">
 
-**Technical Documentation Q&A & Issue Triage Assistant**
+## Project: Technical Documentation Q&A and Issue Triage Assistant
 
-I worked on a small application that can answer questions from technical documentation and analyse bug reports.
+A small application that answers questions from technical documentation and analyses bug reports.
 
-Some of the things involved in building it:
+- Loads Markdown documentation and splits it into chunks
+- Generates embeddings with Gemini
+- Stores and retrieves vectors with ChromaDB
+- Generates answers with document references
+- Classifies bug reports using structured output
+- Provides a FastAPI backend and a Streamlit interface
 
-- Loading Markdown documentation.
-- Splitting documents into chunks.
-- Generating embeddings using Gemini.
-- Storing and retrieving vectors with ChromaDB.
-- Generating answers with document references.
-- Classifying bug reports using structured output.
-- Creating a backend with FastAPI and a UI with Streamlit.
+### Architecture
 
-**Basic architecture:**
+<p align="center">
+  <img src="images/basic-architecture.png" alt="Project architecture" width="640">
+</p>
 
-<img src="images/basic-architecture.png" width="600"></img>
+<img src="images/divider.svg" alt="" width="100%">
 
----
+## Tools
 
-## Tools I've used
-
-- Python
-- VS Code
-- Git and GitHub
-- Gemini API
-- ChromaDB
-- FastAPI
-- Streamlit
-- Pydantic
-- tiktoken
-
----
+| Category | Tools |
+|---|---|
+| Language | Python |
+| Development | VS Code, Git, GitHub |
+| Generative AI | Gemini API, ChromaDB, tiktoken |
+| Application | FastAPI, Streamlit, Pydantic |
 
 ## Repository Structure
 
 ```text
 pre-internship-preparation/
-│
 ├── 01-python-fundamentals/
-│
 ├── 02-software-development/
-│
 ├── 03-generative-ai/
 │   └── mini-project/
-│
+├── images/
 ├── notes/
-│
 └── README.md
 ```
 
+## Key Takeaways
 
----
+- Understanding a concept and implementing it are separate skills, so I practise both.
+- Debugging is where much of the learning happens.
+- AI-generated answers need to be checked against reliable sources.
 
-## A few things I've learned along the way
+## Status
 
-- Understanding a concept is different from being able to implement it.
-- Debugging is a big part of learning to code.
-- Breaking a large problem into smaller tasks makes it easier to solve.
-- AI-generated answers still need to be checked against reliable information.
-- Building a small working application teaches things that theory alone cannot.
-
----
-
-**This repository is a work in progress. More notes, experiments, and projects will be added as I continue learning.**
+Work in progress. More notes, experiments and projects will be added.
